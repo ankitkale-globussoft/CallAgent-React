@@ -6,6 +6,7 @@ import { HexagonPattern } from '@/components/magicui/hexagon-pattern'
 import { StackedCards } from '@/components/hero/StackedCards'
 import { VideoSection } from '@/components/sections/VideoSection'
 import { ConversationSection } from '@/components/sections/ConversationSection'
+import { ReliabilitySection } from '@/components/sections/ReliabilitySection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 
@@ -134,6 +135,9 @@ function App() {
 
         {/* ──────── Conversation Section ──────── */}
         <ConversationSection />
+
+        {/* ──────── Reliability Section ──────── */}
+        <ReliabilitySection />
       </div>
     </SmoothScroll>
   )
