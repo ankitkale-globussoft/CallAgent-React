@@ -9,8 +9,8 @@
   --color-background: oklch(0.985 0.005 210);
   --color-foreground: oklch(0.25 0.04 222);
 
-  --color-primary: oklch(0.45 0.25 217);
-  --color-primary-foreground: oklch(0.98 0.01 210);
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
 
   --color-secondary: oklch(0.35 0.2 160);
   --color-secondary-foreground: oklch(0.98 0.01 210);

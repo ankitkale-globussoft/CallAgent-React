@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 
 export function SmoothScroll({ children }) {
+  const lenisRef = useRef(null)
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -13,7 +15,10 @@ export function SmoothScroll({ children }) {
       smoothTouch: false,
       touchMultiplier: 2,
       infinite: false,
+      syncTouch: true,
     })
+
+    lenisRef.current = lenis
 
     function raf(time) {
       lenis.raf(time)
@@ -27,5 +32,9 @@ export function SmoothScroll({ children }) {
     }
   }, [])
 
-  return children
+  return (
+    <div data-lenis-root>
+      {children}
+    </div>
+  )
 }
