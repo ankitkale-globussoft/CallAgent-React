@@ -7,6 +7,7 @@ import { StackedCards } from '@/components/hero/StackedCards'
 import { VideoSection } from '@/components/sections/VideoSection'
 import { ConversationSection } from '@/components/sections/ConversationSection'
 import { ReliabilitySection } from '@/components/sections/ReliabilitySection'
+import { VoiceSection } from '@/components/sections/VoiceSection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 
@@ -138,6 +139,9 @@ function App() {
 
         {/* ──────── Reliability Section ──────── */}
         <ReliabilitySection />
+
+        {/* ──────── Voice Section ──────── */}
+        <VoiceSection />
       </div>
     </SmoothScroll>
   )
