@@ -4,6 +4,7 @@ import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { Navbar } from '@/components/layout/Navbar'
 import { HexagonPattern } from '@/components/magicui/hexagon-pattern'
 import { StackedCards } from '@/components/hero/StackedCards'
+import { VideoSection } from '@/components/sections/VideoSection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 
@@ -127,11 +128,8 @@ function App() {
           </div>
         </section>
 
-        {/* ──────── Next Section ──────── */}
-        <section className="relative z-10 py-20 bg-medical-navy text-white text-center">
-          <h2 className="text-3xl font-bold mb-4 italic opacity-50">Understanding the Style & Theme</h2>
-          <p className="text-slate-400">Ready to build the landing page in the next phase.</p>
-        </section>
+        {/* ──────── Video Section ──────── */}
+        <VideoSection />
       </div>
     </SmoothScroll>
   )
