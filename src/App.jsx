@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { HexagonPattern } from '@/components/magicui/hexagon-pattern'
 import { StackedCards } from '@/components/hero/StackedCards'
 import { VideoSection } from '@/components/sections/VideoSection'
+import { ConversationSection } from '@/components/sections/ConversationSection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 
@@ -130,6 +131,9 @@ function App() {
 
         {/* ──────── Video Section ──────── */}
         <VideoSection />
+
+        {/* ──────── Conversation Section ──────── */}
+        <ConversationSection />
       </div>
     </SmoothScroll>
   )
