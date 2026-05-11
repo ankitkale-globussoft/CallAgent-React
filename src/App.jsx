@@ -16,19 +16,15 @@ function App() {
   const mouseXSpring = useSpring(x)
   const mouseYSpring = useSpring(y)
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"])
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"])
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["8deg", "-8deg"])
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-8deg", "8deg"])
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    const width = rect.width
-    const height = rect.height
     const mouseX = e.clientX - rect.left
     const mouseY = e.clientY - rect.top
-    const xPct = mouseX / width - 0.5
-    const yPct = mouseY / height - 0.5
-    x.set(xPct)
-    y.set(yPct)
+    x.set(mouseX / rect.width - 0.5)
+    y.set(mouseY / rect.height - 0.5)
   }
 
   const handleMouseLeave = () => {
@@ -50,18 +46,17 @@ function App() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Background Pattern */}
-        <div className="fixed inset-0 z-0 pointer-events-none [perspective:1000px]">
+
+        {/* Background Pattern with 3D tilt */}
+        <div className="fixed inset-0 z-0 [perspective:1200px]">
           <motion.div
-            style={{
-              rotateX,
-              rotateY,
-            }}
-            className="absolute inset-0"
+            style={{ rotateX, rotateY }}
+            className="absolute -inset-20"
           >
             <HexagonPattern 
-              className="opacity-[0.3] [mask-image:radial-gradient(900px_circle_at_center,white,transparent)]" 
-              strokeDasharray="4 2"
+              radius={28}
+              gap={6}
+              hoverRadius={160}
             />
           </motion.div>
         </div>
@@ -79,6 +74,7 @@ function App() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="z-10"
+                data-hex-block
               >
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6">
                   <span className="relative flex h-2 w-2">
@@ -124,14 +120,14 @@ function App() {
               </motion.div>
 
               {/* Right — Stacked Cards */}
-              <div className="relative z-10 flex items-center justify-center">
+              <div className="relative z-10 flex items-center justify-center" data-hex-block>
                 <StackedCards scrollYProgress={scrollYProgress} />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ──────── Next Section (scrolls in after cards vanish) ──────── */}
+        {/* ──────── Next Section ──────── */}
         <section className="relative z-10 py-20 bg-medical-navy text-white text-center">
           <h2 className="text-3xl font-bold mb-4 italic opacity-50">Understanding the Style & Theme</h2>
           <p className="text-slate-400">Ready to build the landing page in the next phase.</p>
