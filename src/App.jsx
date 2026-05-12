@@ -12,6 +12,9 @@ import { ERPSection } from '@/components/sections/ERPSection'
 import { CTASection } from '@/components/sections/CTASection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { AnimatedGradientText } from '@/components/ui/animated-gradient-text'
+import Text3DFlip from '@/components/ui/text-3d-flip'
 
 const APP_NAME = import.meta.env.VITE_APP_NAME || 'CallAgent'
 
@@ -82,17 +85,43 @@ function App() {
                 className="z-10"
                 data-hex-block
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6">
-                  <span className="relative flex h-2 w-2">
+                <div className="group relative inline-flex items-center justify-center rounded-full px-4 py-1.5 shadow-[inset_0_-8px_10px_#8fdfff1f] transition-shadow duration-500 ease-out hover:shadow-[inset_0_-5px_10px_#8fdfff3f] mb-6">
+                  <span
+                    className={cn(
+                      "animate-gradient absolute inset-0 block h-full w-full rounded-[inherit] bg-gradient-to-r from-primary/50 via-indigo-400/50 to-primary/50 bg-[length:300%_100%] p-[1px]"
+                    )}
+                    style={{
+                      WebkitMask:
+                        "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "destination-out",
+                      mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      maskComposite: "subtract",
+                      WebkitClipPath: "padding-box",
+                    }}
+                  />
+                  <span className="relative flex h-2 w-2 mr-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                   </span>
-                  NEXT GENERATION MED-TECH
+                  <hr className="mx-2 h-4 w-px shrink-0 bg-primary/20" />
+                  <AnimatedGradientText className="text-xs font-bold tracking-wider">
+                    NEXT GENERATION MED-TECH
+                  </AnimatedGradientText>
+                  <ChevronRight className="ml-1 size-4 stroke-primary/50 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
                 </div>
                 
-                <h1 className="text-5xl md:text-7xl font-bold text-medical-navy leading-[1.1] mb-6">
-                  The Future of <br />
-                  <span className="text-primary">Clinical Intelligence</span>
+                <h1 className="text-5xl md:text-7xl font-bold text-medical-navy leading-[1.1] mb-6 flex flex-col items-start gap-2">
+                  <span>The Future of</span>
+                  <Text3DFlip
+                    className="text-primary tracking-tight font-bold"
+                    textClassName="text-primary"
+                    flipTextClassName="text-primary"
+                    rotateDirection="top"
+                    staggerDuration={0.03}
+                    staggerFrom="center"
+                  >
+                    Clinical Intelligence
+                  </Text3DFlip>
                 </h1>
                 
                 <p className="text-lg text-slate-600 mb-8 max-w-xl leading-relaxed">
