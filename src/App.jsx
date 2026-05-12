@@ -15,6 +15,7 @@ import { ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { AnimatedGradientText } from '@/components/ui/animated-gradient-text'
 import Text3DFlip from '@/components/ui/text-3d-flip'
+import { SmoothCursor } from '@/components/ui/smooth-cursor'
 
 const APP_NAME = import.meta.env.VITE_APP_NAME || 'CallAgent'
 
@@ -55,6 +56,7 @@ function App() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
+        <SmoothCursor />
 
         {/* Background Pattern with 3D tilt */}
         <div className="fixed inset-0 z-0 [perspective:1200px]">
