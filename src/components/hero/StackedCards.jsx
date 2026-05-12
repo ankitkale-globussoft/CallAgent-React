@@ -1,4 +1,5 @@
-import { motion, useTransform } from 'framer-motion'
+import { motion, useMotionValueEvent } from 'framer-motion'
+import { useState } from 'react'
 
 /* ── Animated Waveform ── */
 function VoiceWaveform() {
@@ -39,45 +40,46 @@ const cardsData = [
 ]
 
 /* ── Single animated card ── */
-function AnimatedCard({ data, index, scrollYProgress, total }) {
-  const segment = 1 / total
-  const start = index * segment
-  const end = start + segment
+function AnimatedCard({ data, index, activeIndex }) {
+  const isActive = index === activeIndex
+  const isPast = index < activeIndex
+  const isUpcoming = index > activeIndex
 
-  // Opacity: fade out QUICKLY at the START of movement so card vanishes before moving far
-  const opacity = useTransform(
-    scrollYProgress,
-    [start, start + segment * 0.05, start + segment * 0.5, start + segment * 0.7],
-    [1, 1, 0.3, 0]
-  )
+  const dist = Math.abs(index - activeIndex)
 
-  // Card flies up only after it's mostly transparent
-  const translateY = useTransform(scrollYProgress, [start, end], [0, -200])
-  const scale = useTransform(scrollYProgress, [start, end], [1, 0.85])
-  const exitRotate = useTransform(scrollYProgress, [start, end], [0, -6])
+  let y = 0
+  let scale = 1
+  let opacity = 1
+  let zIndex = 0
+  let rotate = 0
 
-  // Stacking offsets
-  const baseRotation = (index - 1) * 4
-  const baseTranslateY = (total - 1 - index) * 16
-  const baseTranslateX = (index - 1) * 8
+  if (isActive) {
+    y = 0
+    scale = 1
+    opacity = 1
+    zIndex = 50
+    rotate = 0
+  } else if (isPast) {
+    y = -100 - dist * 25 // move upward
+    scale = 1 - dist * 0.06 // slightly reduce scale
+    opacity = 1 // past cards stay fully opaque
+    zIndex = 40 - dist // behind the active card
+    rotate = index % 2 === 0 ? -4 : 4 // slight messy stack rotation
+  } else if (isUpcoming) {
+    y = dist * 50 // positioned lower
+    scale = 1 - dist * 0.08 // scaled down
+    opacity = Math.max(0, 1 - dist * 0.4) // lower opacity
+    zIndex = 30 - dist // lowest in stack
+    rotate = dist * 2
+  }
 
   return (
     <motion.div
-      style={{
-        opacity,
-        y: translateY,
-        scale,
-        rotate: exitRotate,
-        zIndex: total - index,
-      }}
-      className="absolute inset-0 flex items-center justify-center"
+      animate={{ y, scale, opacity, rotate, zIndex }}
+      transition={{ type: "spring", stiffness: 220, damping: 25, mass: 0.8 }}
+      className="absolute inset-0 flex items-center justify-center origin-center"
     >
-      <div
-        className="bg-white w-[440px] sm:w-[480px] h-[240px] sm:h-[270px] rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-5 shadow-[0_4px_24px_rgba(15,23,42,0.08)] border border-slate-100"
-        style={{
-          transform: `rotate(${baseRotation}deg) translateY(${baseTranslateY}px) translateX(${baseTranslateX}px)`,
-        }}
-      >
+      <div className="bg-white/95 backdrop-blur-xl w-[440px] sm:w-[480px] h-[240px] sm:h-[270px] rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-5 shadow-[0_8px_32px_rgba(15,23,42,0.12)] border border-slate-200/60">
         {/* Voice waveform */}
         <VoiceWaveform />
 
@@ -99,6 +101,23 @@ function AnimatedCard({ data, index, scrollYProgress, total }) {
 
 /* ── Main StackedCards component ── */
 export function StackedCards({ scrollYProgress }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  // Derive discrete state from scroll progress
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    // We have 3 cards. 
+    // progress 0 to 0.33 -> card 0
+    // progress 0.33 to 0.66 -> card 1
+    // progress 0.66 to 1.0 -> card 2
+    let index = Math.floor(latest * cardsData.length)
+    if (index >= cardsData.length) index = cardsData.length - 1
+    
+    // Adding a slight buffer so it doesn't switch too eagerly at the exact boundaries
+    if (latest === 1) index = cardsData.length - 1
+    
+    setActiveIndex(index)
+  })
+
   return (
     <div className="relative w-[500px] h-[320px]">
       {cardsData.map((card, i) => (
@@ -106,10 +125,10 @@ export function StackedCards({ scrollYProgress }) {
           key={i}
           data={card}
           index={i}
-          scrollYProgress={scrollYProgress}
-          total={cardsData.length}
+          activeIndex={activeIndex}
         />
       ))}
     </div>
   )
 }
+
