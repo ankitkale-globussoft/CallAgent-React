@@ -1,16 +1,27 @@
 import { motion } from 'framer-motion'
 import { CalendarCheck2, Mail } from 'lucide-react'
 
+import { Globe } from '@/components/ui/globe'
+
 export function CTASection() {
   return (
-    <section className="relative bg-[#0f172a] overflow-hidden py-24">
+    <section className="relative bg-[#0f172a] overflow-hidden pt-24 pb-48">
       {/* Background Glow */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none z-0"
         style={{
           background: 'radial-gradient(circle at 50% 50%, rgba(37,99,235,0.08) 0%, transparent 70%)',
         }}
       />
+
+      {/* Globe Background (Bottom) */}
+      <div className="absolute inset-x-0 -bottom-[300px] z-0 flex justify-center pointer-events-none opacity-60">
+        <div className="w-[800px] h-[800px] md:w-[1000px] md:h-[1000px] relative">
+          <Globe />
+          {/* Gradient to blend globe into background */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/60 to-transparent pointer-events-none" />
+        </div>
+      </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         <motion.div
