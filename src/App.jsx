@@ -8,6 +8,8 @@ import { VideoSection } from '@/components/sections/VideoSection'
 import { ConversationSection } from '@/components/sections/ConversationSection'
 import { ReliabilitySection } from '@/components/sections/ReliabilitySection'
 import { VoiceSection } from '@/components/sections/VoiceSection'
+import { ERPSection } from '@/components/sections/ERPSection'
+import { CTASection } from '@/components/sections/CTASection'
 import { Button } from '@/components/ui/button'
 import { ChevronRight } from 'lucide-react'
 
@@ -142,6 +144,12 @@ function App() {
 
         {/* ──────── Voice Section ──────── */}
         <VoiceSection />
+
+        {/* ──────── ERP Section ──────── */}
+        <ERPSection />
+
+        {/* ──────── CTA Section ──────── */}
+        <CTASection />
       </div>
     </SmoothScroll>
   )
