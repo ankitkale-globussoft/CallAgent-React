@@ -75,16 +75,16 @@ function App() {
         <Navbar />
 
         {/* ──────── Hero Scroll Section ──────── */}
-        <section ref={heroScrollRef} className="relative h-[300vh]">
+        <section ref={heroScrollRef} className="relative h-[200vh] lg:h-[300vh]">
           <div className="sticky top-0 h-screen overflow-hidden">
-            <div className="max-w-7xl mx-auto h-full grid lg:grid-cols-2 gap-12 items-center px-6 pt-20">
+            <div className="max-w-7xl mx-auto h-full flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center px-6 pt-24 sm:pt-32 lg:pt-20">
               
               {/* Left — Text Content */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="z-10"
+                className="z-10 text-center lg:text-left pt-8 lg:pt-0"
                 data-hex-block
               >
                 <div className="group relative inline-flex items-center justify-center rounded-full px-4 py-1.5 shadow-[inset_0_-8px_10px_#8fdfff1f] transition-shadow duration-500 ease-out hover:shadow-[inset_0_-5px_10px_#8fdfff3f] mb-6">
@@ -112,7 +112,7 @@ function App() {
                   <ChevronRight className="ml-1 size-4 stroke-primary/50 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
                 </div>
                 
-                <h1 className="text-5xl md:text-7xl font-bold text-medical-navy leading-[1.1] mb-6 flex flex-col items-start gap-2">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-medical-navy leading-[1.1] mb-6 flex flex-col items-center lg:items-start gap-2">
                   <span>The Future of</span>
                   <Text3DFlip
                     className="text-primary tracking-tight font-bold"
@@ -126,39 +126,41 @@ function App() {
                   </Text3DFlip>
                 </h1>
                 
-                <p className="text-lg text-slate-600 mb-8 max-w-xl leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                   Empower your clinical practice with AI-driven voice agents that understand the nuances of medical dialogue. Secure, precise, and effortlessly integrated.
                 </p>
 
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button size="lg" className="rounded-xl gap-2">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                  <Button size="lg" className="rounded-xl gap-2 w-full sm:w-auto">
                     Request Demo <ChevronRight className="w-4 h-4" />
                   </Button>
-                  <Button variant="glass" size="lg" className="rounded-xl">
+                  <Button variant="glass" size="lg" className="rounded-xl w-full sm:w-auto">
                     View Case Studies
                   </Button>
                 </div>
 
                 {/* Stats */}
-                <div className="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-slate-200">
+                <div className="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 sm:pt-12 border-t border-slate-200">
                   <div>
-                    <div className="text-3xl font-bold text-medical-navy">99.9%</div>
-                    <div className="text-sm text-slate-500">Accuracy Rate</div>
+                    <div className="text-xl sm:text-3xl font-bold text-medical-navy">99.9%</div>
+                    <div className="text-[10px] sm:text-sm text-slate-500">Accuracy Rate</div>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-medical-navy">HIPAA</div>
-                    <div className="text-sm text-slate-500">Compliant</div>
+                    <div className="text-xl sm:text-3xl font-bold text-medical-navy">HIPAA</div>
+                    <div className="text-[10px] sm:text-sm text-slate-500">Compliant</div>
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-medical-navy">24/7</div>
-                    <div className="text-sm text-slate-500">Active Support</div>
+                    <div className="text-xl sm:text-3xl font-bold text-medical-navy">24/7</div>
+                    <div className="text-[10px] sm:text-sm text-slate-500">Support</div>
                   </div>
                 </div>
               </motion.div>
 
               {/* Right — Stacked Cards */}
-              <div className="relative z-10 flex items-center justify-center" data-hex-block>
-                <StackedCards scrollYProgress={scrollYProgress} />
+              <div className="relative z-10 flex items-center justify-center w-full max-w-[500px] mx-auto lg:mx-0" data-hex-block>
+                <div className="scale-75 sm:scale-90 lg:scale-100 transform-gpu">
+                  <StackedCards scrollYProgress={scrollYProgress} />
+                </div>
               </div>
             </div>
           </div>

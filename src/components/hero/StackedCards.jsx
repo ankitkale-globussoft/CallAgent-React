@@ -79,23 +79,26 @@ function AnimatedCard({ data, index, activeIndex }) {
       transition={{ type: "spring", stiffness: 220, damping: 25, mass: 0.8 }}
       className="absolute inset-0 flex items-center justify-center origin-center"
     >
-      <div className="bg-white/95 backdrop-blur-xl w-[440px] sm:w-[480px] h-[240px] sm:h-[270px] rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-5 shadow-[0_8px_32px_rgba(15,23,42,0.12)] border border-slate-200/60">
+      <div className="bg-white/95 backdrop-blur-xl w-[280px] sm:w-[440px] md:w-[480px] h-[180px] sm:h-[240px] md:h-[270px] rounded-2xl p-4 sm:p-8 md:p-10 flex flex-col items-center justify-center gap-3 sm:gap-5 shadow-[0_8px_32px_rgba(15,23,42,0.12)] border border-slate-200/60">
         {/* Voice waveform */}
-        <VoiceWaveform />
+        <div className="scale-75 sm:scale-100">
+          <VoiceWaveform />
+        </div>
 
         {/* Transcription text */}
-        <p className="text-base text-medical-navy font-medium text-center italic leading-relaxed">
+        <p className="text-xs sm:text-base text-medical-navy font-medium text-center italic leading-relaxed">
           {data.text}
         </p>
 
         {/* Label chip */}
-        <div className="px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+        <div className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-primary/10 border border-primary/20">
+          <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-primary">
             {data.label}
           </span>
         </div>
       </div>
     </motion.div>
+
   )
 }
 
